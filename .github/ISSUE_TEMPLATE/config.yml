@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project workflow guide
+    url: https://github.com/brayanjp-mora/peru-gender-survey-analysis/blob/main/WORKFLOW.md
+    about: How this repo is developed — read before opening a task or PR.
