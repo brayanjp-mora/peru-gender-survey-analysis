@@ -64,7 +64,7 @@ Gender Project/
 
 ## How to Use
 
-- Run scripts in `/scripts/` sequentially to reproduce data preparation and analysis steps  
+- Run scripts in `/code/` sequentially (via `code/00_master.R`) to reproduce data preparation and analysis steps  
 - Consult `/docs/methodology.md` for detailed explanations of variables and methodological decisions  
 - Outputs (tables and figures) will be stored in `/output/`  
 

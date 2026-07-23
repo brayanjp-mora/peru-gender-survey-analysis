@@ -22,7 +22,7 @@ survey_download <- function(module_code, download_support_files = FALSE, skip_ex
   download_targets <- tibble::tibble(
     year = 2017:2024,
     code = survey_codes,
-    module_folder = file.path("data", "raw_data", paste0("module", module_code)),
+    module_folder = file.path("data", "raw", paste0("module", module_code)),
     url = paste0("https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/", code, "-Modulo", module_code, ".zip")
   )
 
