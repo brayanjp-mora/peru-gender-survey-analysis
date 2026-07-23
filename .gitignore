@@ -1,0 +1,38 @@
+# ============================================================
+# Strategy: ignore EVERYTHING (*), then explicitly un-ignore (!)
+# only what is safe to publish. Sensitive files such as raw data
+# are never un-ignored, so they can never be committed by accident.
+# ============================================================
+
+# 1) Ignore everything by default
+*
+
+# 2) The gitignore itself
+!.gitignore
+
+# 3) Project config & reproducibility (renv)
+!.Rprofile
+!README.md
+!renv.lock
+!renv/
+!renv/activate.R
+!renv/settings.json
+
+# 4) Code, utilities, documentation — track the folders AND all their contents
+!code/
+!code/**
+!utils/
+!utils/**
+!docs/
+!docs/**
+
+# 5) DATA — keep the empty folder STRUCTURE only, never the data files.
+#    Un-ignore the folders + all subfolders + the .gitkeep placeholders.
+#    Real data files remain hidden by the `*` rule above.
+!data/
+!data/**/
+!.gitkeep
+
+# 6) OUTPUT — keep the folder AND commit generated figures/tables
+!output/
+!output/**
