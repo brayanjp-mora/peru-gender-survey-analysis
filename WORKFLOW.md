@@ -379,34 +379,145 @@ git diff --cached | grep -iE 'password|token|api[_-]?key|secret' || echo "no sec
 
 ---
 
-## 11. Command cheat-sheet
+## 11. Git & GitHub CLI reference (what to use, when)
 
+Two tools, two jobs:
+- **`git`** = version control **on your machine** (branches, commits, history).
+- **`gh`** (GitHub CLI) = talking to **GitHub** from the terminal (PRs, issues),
+  so you never have to leave the keyboard for the website.
+
+Everything below is grouped by *when* in the workflow you reach for it. The
+golden habit: **look before you leap** — run the "inspect" commands constantly,
+before and after every change.
+
+### 11.0 One-time setup (per machine)
+| Command | When to use |
+|---------|-------------|
+| `git clone <url>` | Get the repo onto a new machine |
+| `git config --global user.name "Brayan Mora"` | Set your commit name (once) |
+| `git config --global user.email "you@email.com"` | Set your commit email (once) |
+| `gh auth login` | Authenticate `gh` with GitHub (once) |
+| `gh auth status` | Confirm you're logged in / which account |
+| *(in R)* `renv::restore()` | Install the exact package versions from `renv.lock` |
+
+### 11.1 Look before you leap — inspect state (use constantly)
+| Command | When to use / what it tells you |
+|---------|-------------|
+| `git status` | What's changed, staged, or untracked — your main dashboard |
+| `git status -s` | Same, short one-line-per-file form |
+| `git branch --show-current` | "Which branch am I on right now?" |
+| `git branch` | List local branches (`*` marks current) |
+| `git log --oneline -5` | Last 5 commits, compact |
+| `git log --oneline --graph --all` | Visual tree of all branches |
+| `git diff` | Unstaged changes (what you haven't `add`ed yet) |
+| `git diff --cached` | Staged changes (what the next commit will contain) |
+| `git diff main...HEAD` | Everything your branch changes vs. `main` (the PR preview) |
+| `git check-ignore -v <file>` | Is this file ignored? Prints the rule if so |
+| `git remote -v` | Which GitHub repo `origin` points to |
+| `gh pr status` | State of your PRs (open/checks/review) |
+
+### 11.2 Start a task
+| Command | When to use |
+|---------|-------------|
+| `git checkout main` | Move to `main` before branching |
+| `git pull origin main` | Get the latest before you branch off |
+| `git checkout -b type/short-desc` | Create + switch to a new task branch |
+| `git switch type/short-desc` | Switch to an existing branch (newer alias) |
+
+### 11.3 Save your work (stage → commit)
+| Command | When to use |
+|---------|-------------|
+| `git add <path>` | Stage a **specific** file you reviewed (preferred) |
+| `git add -n .` | **Dry run**: show what *would* be staged, change nothing |
+| `git add -p` | Stage change-by-change (review each "hunk") — great for care |
+| `git commit -m "type(scope): summary"` | Record staged changes with a message |
+| `git commit` | Open an editor to write a summary **+ body** (for the "why") |
+| `git commit --amend` | Fix the **last** commit (message or files) — only if **not pushed** |
+| `git restore --staged <file>` | Un-stage a file (you added it by mistake) |
+
+### 11.4 Share it (push)
+| Command | When to use |
+|---------|-------------|
+| `git push -u origin HEAD` | First push of a new branch (sets up tracking) |
+| `git push` | Every push after that on the same branch |
+| `git push --force-with-lease` | After a rebase, to update your branch **safely** (never plain `--force`) |
+
+### 11.5 Pull Requests with `gh`
+| Command | When to use |
+|---------|-------------|
+| `gh pr create --fill` | Open a PR, prefilled from your commits + our template |
+| `gh pr create --web` | Open the PR draft in the browser instead |
+| `gh pr view` | See the current branch's PR in the terminal |
+| `gh pr view --web` | Open it on GitHub (to read the diff, review) |
+| `gh pr diff` | Read the full PR diff in the terminal |
+| `gh pr checks` | See if CI / checks passed |
+| `gh pr list` | List open PRs |
+| `gh pr merge --squash --delete-branch` | Merge (one clean commit) + tidy up |
+| `gh pr comment -b "note"` | Add a comment (e.g. your self-review notes) |
+
+### 11.6 Issues with `gh`
+| Command | When to use |
+|---------|-------------|
+| `gh issue create` | Plan a task/bug before you branch (uses our templates) |
+| `gh issue list` | See your open to-dos |
+| `gh issue view <n>` | Read issue #n |
+| `gh issue develop <n> --checkout` | Create + switch to a branch **for** issue #n |
+| `gh issue close <n>` | Close it (or let a merged PR with `Closes #n` do it) |
+
+### 11.7 Stay up to date (sync your branch with `main`)
+| Command | When to use |
+|---------|-------------|
+| `git fetch origin` | Download latest from GitHub **without** changing your files |
+| `git rebase origin/main` | Replay your commits on top of the latest `main` (preferred for feature branches — keeps history linear) |
+| `git pull --rebase origin main` | Fetch + rebase in one step |
+| *(after rebase)* `git push --force-with-lease` | Update your pushed branch |
+
+> Prefer **rebase** over `merge` for updating a *feature* branch: it keeps a
+> clean, linear history. Use plain `git pull` (merge) only on `main`.
+
+### 11.8 Inspect history & authorship
+| Command | When to use |
+|---------|-------------|
+| `git show <sha>` | See exactly what one commit changed |
+| `git log --oneline -- <file>` | History of a single file |
+| `git blame <file>` | Who/what commit last touched each line |
+
+### 11.9 Undo & rescue (see also §10)
+| Command | When to use |
+|---------|-------------|
+| `git restore <file>` | Throw away unstaged edits to a file |
+| `git restore --staged <file>` | Un-stage (keep the edits) |
+| `git reset --soft HEAD~1` | Undo last **unpushed** commit, keep changes staged |
+| `git rm --cached <file>` | Stop tracking a file (e.g. data slipped in) but keep it on disk |
+| `git revert <sha>` | Undo a commit that's **already pushed** (adds a new "undo" commit — safe) |
+| `git stash` / `git stash pop` | Shelve half-done work to switch tasks, then bring it back |
+
+### 11.10 Cleanup
+| Command | When to use |
+|---------|-------------|
+| `git branch -d type/name` | Delete a merged local branch |
+| `git branch -D type/name` | Force-delete an unmerged branch (discard it) |
+| `git fetch --prune` | Remove local refs to branches deleted on GitHub |
+
+### 11.11 The whole loop, condensed
 ```bash
-# --- Start a task ---
-git checkout main && git pull origin main
-git checkout -b data/clean-education
-
-# --- Inspect ---
-git status
-git diff                 # unstaged changes
-git diff --cached        # staged changes
-git check-ignore -v <f>  # is a file ignored?
-
-# --- Save work ---
-git add code/02_clean.R
-git commit -m "data(clean): tidy education module"
-git push -u origin HEAD
-
-# --- Ship it ---
-gh pr create --fill
-gh pr merge --squash --delete-branch
-git checkout main && git pull origin main
-
-# --- Reproduce everything ---
-Rscript code/00_master.R
+git checkout main && git pull origin main      # 1. start fresh
+git checkout -b data/clean-education           # 2. branch
+# ...edit code/02_clean.R...                    # 3. work
+Rscript code/00_master.R                        # 4. run
+git status && git add -n .                      # 5. SAFETY: inspect
+git ls-files data/ | grep -v '.gitkeep'         #    must be empty
+git add code/02_clean.R                          # 6. stage what you saw
+git commit -m "data(clean): tidy education module"  # 7. commit
+git push -u origin HEAD                           # 8. push
+gh pr create --fill                              # 9. open PR
+gh pr view --web                                 # 10. review your own diff
+gh pr merge --squash --delete-branch             # 11. merge + tidy
+git checkout main && git pull origin main        # 12. sync, repeat
 ```
 
 ---
 
 *See `CONTRIBUTING.md` for the short version of these rules, and `README.md`
-for the project overview.*
+for the project overview. Keep personal, informal notes in `NOTES.md` (which is
+git-ignored and stays only on your machine).*
