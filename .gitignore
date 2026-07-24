@@ -29,6 +29,9 @@
 !code/**
 !utils/
 !utils/**
+# Private helper: kept local only, purged from history per DIME standards.
+# Re-ignored AFTER !utils/** so it is never re-committed.
+utils/download_function.R
 !docs/
 !docs/**
 
