@@ -64,7 +64,7 @@ Gender Project/
 
 ## How to Use
 
-- Run scripts in `/scripts/` sequentially to reproduce data preparation and analysis steps  
+- Run scripts in `/code/` sequentially (via `code/00_master.R`) to reproduce data preparation and analysis steps  
 - Consult `/docs/methodology.md` for detailed explanations of variables and methodological decisions  
 - Outputs (tables and figures) will be stored in `/output/`  
 
@@ -103,6 +103,8 @@ The framework is designed to be adaptable and open to further development.
 ## Use of AI Tools
 
 AI tools were used to assist with drafting text and implementing some custom functions based on the author’s specified methodology and algorithmic design. All code was reviewed and tested by the author to ensure alignment with the intended logic and expected outputs.
+
+The repository's development-workflow documentation (`WORKFLOW.md`, `CONTRIBUTING.md`) and GitHub scaffolding (`.github/` templates) were drafted with the assistance of Anthropic's **Claude** (via **Claude Code**), based on the author's stated requirements and professional standards. These documents are owned, maintained, and progressively refined by the author as the project's conventions mature. For transparency, Claude also appears as a co-author on the relevant commits.
 
 The analytical design, methodological decisions, and interpretation of results remain the sole responsibility of the author.
 

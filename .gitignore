@@ -10,6 +10,12 @@
 # 2) The gitignore itself
 !.gitignore
 
+# 2b) Root documentation & project meta (root files are hidden by * otherwise)
+!WORKFLOW.md
+!CONTRIBUTING.md
+!.github/
+!.github/**
+
 # 3) Project config & reproducibility (renv)
 !.Rprofile
 !README.md
